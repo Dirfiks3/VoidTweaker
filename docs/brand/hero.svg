@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="VoidTweaker">
+  <rect width="1200" height="320" fill="#050505"/>
+
+  <g stroke="#ffffff" stroke-opacity="0.055" stroke-width="1">
+    <path d="M60 0V320 M120 0V320 M180 0V320 M240 0V320 M300 0V320 M360 0V320 M420 0V320 M480 0V320 M540 0V320 M600 0V320 M660 0V320 M720 0V320 M780 0V320 M840 0V320 M900 0V320 M960 0V320 M1020 0V320 M1080 0V320 M1140 0V320"/>
+    <path d="M0 60H1200 M0 120H1200 M0 180H1200 M0 240H1200 M0 300H1200"/>
+  </g>
+
+  <g>
+    <text x="64" y="150" fill="#f2f2f2" font-family="Segoe UI Variable, Segoe UI, Arial, sans-serif" font-size="68" font-weight="300" letter-spacing="-2">VoidTweaker</text>
+    <text x="66" y="190" fill="#a6a6a6" font-family="Consolas, monospace" font-size="15" letter-spacing="3">WINDOWS 10 / 11   ·   TAURI V2   ·   RUST</text>
+    <rect x="64" y="220" width="112" height="2" fill="#f2f2f2" fill-opacity="0.9"/>
+    <text x="64" y="256" fill="#737373" font-family="Consolas, monospace" font-size="13" letter-spacing="1">REGISTRY · SERVICES · NETWORK · POWER</text>
+  </g>
+
+  <g transform="translate(960 160)" fill="none" stroke="#f2f2f2">
+    <circle r="104" stroke-opacity="0.08"/>
+    <circle r="72" stroke-opacity="0.14"/>
+    <circle r="40" stroke-opacity="0.26"/>
+    <path d="M-20 -30 L0 36 L20 -30" stroke-width="2" stroke-opacity="0.9"/>
+    <path d="M-150 0H-118 M118 0H150 M0 -150V-118 M0 118V150" stroke-opacity="0.32"/>
+  </g>
+
+  <rect x="0.5" y="319.5" width="1199" height="1" fill="#ffffff" fill-opacity="0.08"/>
+</svg>
