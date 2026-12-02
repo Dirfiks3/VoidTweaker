@@ -1,6 +1,6 @@
 [package]
 name = "void-tweaker"
-version = "0.1.0"
+version = "0.2.0"
 description = "VoidTweaker — системный твикер для Windows 10/11"
 authors = ["VoidTweaker"]
 edition = "2024"

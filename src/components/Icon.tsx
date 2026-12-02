@@ -15,6 +15,7 @@ export type IconName =
   | "lock"
   | "nvidia"
   | "amd"
+  | "sweep"
   | "user";
 
 const paths: Record<IconName, JSX.Element> = {
@@ -90,6 +91,12 @@ const paths: Record<IconName, JSX.Element> = {
       <rect x="4" y="7" width="16" height="10" rx="2" />
       <path d="m8 15 3-6 3 6M13 9h3" />
       <path d="M7 17v2M17 17v2" />
+    </>
+  ),
+  sweep: (
+    <>
+      <path d="M4 20h16M6 17l9-9 3 3-9 9H6v-3Z" />
+      <path d="M14 6l3-3 4 4-3 3M8 6l1-2M12 4l1-2" />
     </>
   ),
   user: (

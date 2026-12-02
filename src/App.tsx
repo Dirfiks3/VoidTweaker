@@ -249,7 +249,7 @@ export default function App() {
               onEditProfile={() => setOnboardingOpen(true)}
             />
           )}
-          {(tab === "games" || tab === "privacy" || tab === "nvidia" || tab === "amd") && (
+          {(tab === "games" || tab === "privacy" || tab === "debloat" || tab === "nvidia" || tab === "amd") && (
             <TweaksView
               tab={tab}
               catalog={catalog}

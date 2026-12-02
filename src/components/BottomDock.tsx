@@ -6,6 +6,7 @@ const items: { id: TabId; label: string; icon: IconName }[] = [
   { id: "games", label: "Игры и FPS", icon: "gamepad" },
   { id: "network", label: "Сеть и пинг", icon: "network" },
   { id: "privacy", label: "Приватность", icon: "shield" },
+  { id: "debloat", label: "Debloat", icon: "sweep" },
   { id: "nvidia", label: "NVIDIA", icon: "nvidia" },
   { id: "amd", label: "AMD", icon: "amd" },
   { id: "cleanup", label: "Очистка", icon: "trash" },

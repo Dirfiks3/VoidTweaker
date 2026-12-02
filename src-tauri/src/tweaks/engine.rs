@@ -128,6 +128,14 @@ pub fn is_applied(id: &str) -> bool {
                 .map(|state| state.exists && state.start_type == "disabled" && !state.running)
                 .unwrap_or(true)
         }),
+        "fast_startup" => registry::matches_u32(
+            &target(
+                "HKLM",
+                r"SYSTEM\CurrentControlSet\Control\Session Manager\Power",
+                "HiberbootEnabled",
+            ),
+            0,
+        ),
         "tcp_nodelay" => {
             u32_values(&[
                 ("HKLM", r"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters", "TCPNoDelay", 1),
@@ -187,6 +195,63 @@ pub fn is_applied(id: &str) -> bool {
                 ("HKLM", r"SOFTWARE\Policies\Microsoft\Windows\Windows Search", "DisableWebSearch", 1),
             ])
         }
+        "location" => registry::matches_u32(
+            &target(
+                "HKLM",
+                r"SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors",
+                "DisableLocation",
+            ),
+            1,
+        ),
+        "app_permissions" => {
+            u32_values(&[
+                ("HKLM", r"SOFTWARE\Policies\Microsoft\Windows\AppPrivacy", "LetAppsAccessCamera", 2),
+                ("HKLM", r"SOFTWARE\Policies\Microsoft\Windows\AppPrivacy", "LetAppsAccessMicrophone", 2),
+            ])
+        }
+        "copilot_button" => registry::matches_u32(
+            &target(
+                "HKCU",
+                r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+                "ShowCopilotButton",
+            ),
+            0,
+        ),
+        "widgets" => registry::matches_u32(
+            &target(
+                "HKCU",
+                r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+                "TaskbarDa",
+            ),
+            0,
+        ),
+        "start_suggestions" => {
+            u32_values(&[
+                ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "SystemPaneSuggestionsEnabled", 0),
+                ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager", "SubscribedContent-338389Enabled", 0),
+                ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager", "SubscribedContent-353694Enabled", 0),
+            ])
+        }
+        "consumer_features" => registry::matches_u32(
+            &target(
+                "HKLM",
+                r"SOFTWARE\Policies\Microsoft\Windows\CloudContent",
+                "DisableWindowsConsumerFeatures",
+            ),
+            1,
+        ),
+        "background_apps" => registry::matches_u32(
+            &target(
+                "HKCU",
+                r"Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications",
+                "GlobalUserDisabled",
+            ),
+            1,
+        ),
+        "clipboard_history" => registry::matches_u32(
+            &target("HKCU", r"Software\Microsoft\Clipboard", "EnableClipboardHistory"),
+            0,
+        ),
         "nv_telemetry" => registry::matches_u32(
             &target(
                 "HKLM",
@@ -310,6 +375,18 @@ fn apply_locked(state: &mut EngineState, id: &str) -> AppResult<()> {
                 service::disable_with_backup(backup, id, name)?;
             }
         }
+        "fast_startup" => {
+            registry::write_u32(
+                backup,
+                id,
+                &target(
+                    "HKLM",
+                    r"SYSTEM\CurrentControlSet\Control\Session Manager\Power",
+                    "HiberbootEnabled",
+                ),
+                0,
+            )?;
+        }
         "tcp_nodelay" => {
             let path = r"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters";
             registry::write_u32(backup, id, &target("HKLM", path, "TCPNoDelay"), 1)?;
@@ -384,6 +461,102 @@ fn apply_locked(state: &mut EngineState, id: &str) -> AppResult<()> {
             ] {
                 registry::write_u32(backup, id, &target(hive, path, name), value)?;
             }
+        }
+        "location" => {
+            registry::write_u32(
+                backup,
+                id,
+                &target(
+                    "HKLM",
+                    r"SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors",
+                    "DisableLocation",
+                ),
+                1,
+            )?;
+        }
+        "app_permissions" => {
+            for name in ["LetAppsAccessCamera", "LetAppsAccessMicrophone"] {
+                registry::write_u32(
+                    backup,
+                    id,
+                    &target("HKLM", r"SOFTWARE\Policies\Microsoft\Windows\AppPrivacy", name),
+                    2,
+                )?;
+            }
+        }
+        "copilot_button" => {
+            registry::write_u32(
+                backup,
+                id,
+                &target(
+                    "HKCU",
+                    r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+                    "ShowCopilotButton",
+                ),
+                0,
+            )?;
+        }
+        "widgets" => {
+            registry::write_u32(
+                backup,
+                id,
+                &target(
+                    "HKCU",
+                    r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+                    "TaskbarDa",
+                ),
+                0,
+            )?;
+        }
+        "start_suggestions" => {
+            for (path, name) in [
+                (
+                    r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+                    "SystemPaneSuggestionsEnabled",
+                ),
+                (
+                    r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager",
+                    "SubscribedContent-338389Enabled",
+                ),
+                (
+                    r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager",
+                    "SubscribedContent-353694Enabled",
+                ),
+            ] {
+                registry::write_u32(backup, id, &target("HKCU", path, name), 0)?;
+            }
+        }
+        "consumer_features" => {
+            registry::write_u32(
+                backup,
+                id,
+                &target(
+                    "HKLM",
+                    r"SOFTWARE\Policies\Microsoft\Windows\CloudContent",
+                    "DisableWindowsConsumerFeatures",
+                ),
+                1,
+            )?;
+        }
+        "background_apps" => {
+            registry::write_u32(
+                backup,
+                id,
+                &target(
+                    "HKCU",
+                    r"Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications",
+                    "GlobalUserDisabled",
+                ),
+                1,
+            )?;
+        }
+        "clipboard_history" => {
+            registry::write_u32(
+                backup,
+                id,
+                &target("HKCU", r"Software\Microsoft\Clipboard", "EnableClipboardHistory"),
+                0,
+            )?;
         }
         "nv_telemetry" => {
             registry::write_u32(

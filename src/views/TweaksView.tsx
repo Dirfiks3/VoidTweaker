@@ -17,6 +17,11 @@ const headers: Record<TweakTab, { eyebrow: string; title: string; subtitle: stri
     title: "Приватность",
     subtitle: "DiagTrack, рекламный ID и задачи планировщика.",
   },
+  debloat: {
+    eyebrow: "Очистка системы",
+    title: "Debloat",
+    subtitle: "Copilot, виджеты, подсказки и фоновые приложения.",
+  },
   nvidia: {
     eyebrow: "GeForce",
     title: "NVIDIA",

@@ -3,10 +3,11 @@ export type TabId =
   | "games"
   | "network"
   | "privacy"
+  | "debloat"
   | "nvidia"
   | "amd"
   | "cleanup";
-export type TweakTab = "games" | "network" | "privacy" | "nvidia" | "amd";
+export type TweakTab = "games" | "network" | "privacy" | "debloat" | "nvidia" | "amd";
 
 export interface TweakMeta {
   id: string;

@@ -39,11 +39,13 @@
 
 ## Что меняется
 
-**Игры.** GameDVR и оверлей Xbox. `GPU Priority = 8` и `Priority = 6` для задач Games. Ultimate Performance, мышь 1:1, `HwSchMode = 2`, службы Xbox Live. Ultimate Performance жрёт больше энергии в простое. Службы Xbox отключают Game Bar и достижения. HAGS требует ребута и поддержки драйвером.
+**Игры.** GameDVR и оверлей Xbox. `GPU Priority = 8` и `Priority = 6` для задач Games. Ultimate Performance, мышь 1:1, `HwSchMode = 2`, службы Xbox Live. `HiberbootEnabled = 0` выключает гибридный запуск, старт системы становится дольше. Ultimate Performance жрёт больше энергии в простое. Службы Xbox отключают Game Bar и достижения. HAGS требует ребута и поддержки драйвером.
 
 **Сеть.** `TCPNoDelay = 1`, `TcpAckFrequency = 1`, `NetworkThrottlingIndex = 0xFFFFFFFF`. DNS системный, Cloudflare или Quad9, замер пинга. `autotuninglevel=normal` и `ecncapability=disabled` через `netsh`. `MaxCacheTtl = 0` и `MaxNegativeCacheTtl = 0`. Отказ от кэша увеличивает число запросов.
 
-**Приватность.** `DiagTrack` и `AllowTelemetry = 0`. Рекламный ID, трекинг запуска программ и документов. Диагностические задачи Compatibility Appraiser и CEIP. Веб-результаты и облачные подсказки в поиске Windows. Часть диагностики перестаёт работать.
+**Приватность.** `DiagTrack` и `AllowTelemetry = 0`. Рекламный ID, трекинг запуска программ и документов. Диагностические задачи Compatibility Appraiser и CEIP. Веб-результаты и облачные подсказки в поиске Windows. `DisableLocation = 1` в политике `LocationAndSensors`. Камера и микрофон через `LetAppsAccessCamera` и `LetAppsAccessMicrophone` в `AppPrivacy`. Часть диагностики, карты и погода перестают работать.
+
+**Debloat.** Кнопка Copilot через `ShowCopilotButton = 0`. Виджеты через `TaskbarDa = 0`. Подсказки START и экрана блокировки через `SystemPaneSuggestionsEnabled` и подписки `ContentDeliveryManager`. Рекомендованные приложения через `DisableWindowsConsumerFeatures = 1`. Фоновые приложения через `GlobalUserDisabled = 1`, уведомления приходят с задержкой. `EnableClipboardHistory = 0` убирает историю Win+V. Пакеты приложений не удаляются, меняются только параметры оболочки.
 
 **NVIDIA.** `SendTelemetryData = 0` в `nvlddmkm\Global\Startup`. Задачи `NvTmMon` и `NvTmRep`. Индикатор DLSS через `ShowDlssIndicator = 1024`. Параметр телеметрии требует ребута. Индикатор добавляет служебный оверлей в игре.
 
@@ -57,7 +59,7 @@
 
 Файлы лежат в `release/`.
 
-- `VoidTweaker_0.1.0_x64-setup.exe`. Основной вариант. Ставит WebView2 через `embedBootstrapper`, требует права администратора.
+- `VoidTweaker_0.2.0_x64-setup.exe`. Основной вариант. Ставит WebView2 через `embedBootstrapper`, требует права администратора.
 - `voidtweaker.exe`. Отдельный файл. WebView2 должен быть уже установлен.
 
 Из-за манифеста `requireAdministrator` UAC появляется при каждом запуске. Инсталлятор NSIS работает `perMachine`. В GitHub Releases лучше публиковать установщик.

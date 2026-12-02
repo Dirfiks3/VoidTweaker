@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
 import type { TweakMeta, TweakStatus } from "../types";
 
 export function Panel({
@@ -137,7 +137,7 @@ export function GhostButton({
   children: ReactNode;
   onClick: () => void;
   disabled?: boolean;
-  icon?: "refresh" | "gamepad" | "network" | "shield" | "trash" | "bolt" | "user";
+  icon?: IconName;
 }) {
   return (
     <button type="button" className="ghost-button" onClick={onClick} disabled={disabled}>
@@ -156,7 +156,7 @@ export function PrimaryButton({
   children: ReactNode;
   onClick: () => void;
   disabled?: boolean;
-  icon?: "refresh" | "gamepad" | "network" | "shield" | "trash" | "bolt" | "user";
+  icon?: IconName;
 }) {
   return (
     <button type="button" className="primary-button" onClick={onClick} disabled={disabled}>

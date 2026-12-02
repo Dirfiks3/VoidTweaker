@@ -22,7 +22,7 @@ export function Dashboard({
   nickname: string;
   windowsVersion: string;
   onRevertAll: () => void;
-  onNavigate: (tab: "games" | "network" | "privacy") => void;
+  onNavigate: (tab: "games" | "network" | "privacy" | "debloat") => void;
   onEditProfile: () => void;
 }) {
   const enabled = statuses.filter((status) => status.enabled);
@@ -133,6 +133,9 @@ export function Dashboard({
             </GhostButton>
             <GhostButton icon="shield" onClick={() => onNavigate("privacy")}>
               Приватность
+            </GhostButton>
+            <GhostButton icon="sweep" onClick={() => onNavigate("debloat")}>
+              Debloat
             </GhostButton>
           </div>
         </Panel>
