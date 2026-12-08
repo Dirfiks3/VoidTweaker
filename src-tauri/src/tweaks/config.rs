@@ -42,13 +42,27 @@ pub fn save(config: &AppConfig) -> AppResult<()> {
 }
 
 fn config_path() -> AppResult<PathBuf> {
-    let local = std::env::var_os("LOCALAPPDATA")
-        .map(PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("USERPROFILE")
-                .map(|p| PathBuf::from(p).join("AppData").join("Local"))
-        })
-        .ok_or_else(|| AppError::new("%LOCALAPPDATA% не найден."))?;
+    Ok(app_data_dir()?.join("config.json"))
+}
 
-    Ok(local.join("VoidTweaker").join("config.json"))
+pub fn app_data_dir() -> AppResult<PathBuf> {
+    #[cfg(windows)]
+    {
+        let local = std::env::var_os("LOCALAPPDATA")
+            .map(PathBuf::from)
+            .or_else(|| {
+                std::env::var_os("USERPROFILE")
+                    .map(|p| PathBuf::from(p).join("AppData").join("Local"))
+            })
+            .ok_or_else(|| AppError::new("%LOCALAPPDATA% не найден."))?;
+        return Ok(local.join("VoidTweaker"));
+    }
+    #[cfg(not(windows))]
+    {
+        let base = std::env::var_os("XDG_CONFIG_HOME")
+            .map(PathBuf::from)
+            .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
+            .ok_or_else(|| AppError::new("Не найден HOME/XDG_CONFIG_HOME."))?;
+        return Ok(base.join("voidtweaker"));
+    }
 }

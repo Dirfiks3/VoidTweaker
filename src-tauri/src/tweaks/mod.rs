@@ -4,14 +4,20 @@ pub mod cleanup;
 pub mod config;
 pub mod dns;
 pub mod engine;
-pub mod network_tuning;
 pub mod ping;
-pub mod power;
-pub mod scheduled_task;
-mod process;
-pub mod registry;
-pub mod service;
+pub mod process;
 pub mod system_info;
+
+#[cfg(windows)]
+pub mod network_tuning;
+#[cfg(windows)]
+pub mod power;
+#[cfg(windows)]
+pub mod registry;
+#[cfg(windows)]
+pub mod scheduled_task;
+#[cfg(windows)]
+pub mod service;
 
 pub use catalog::TweakMeta;
 pub use cleanup::{CleanupRunResult, CleanupTarget};

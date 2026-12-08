@@ -222,7 +222,9 @@ export default function App() {
   );
 
   const enabledCount = statuses.filter((status) => status.enabled).length;
-  const welcomeDetails = `Windows ${config?.windowsVersion || "н/д"} · GPU ${info?.gpuVendor?.toUpperCase() || "Н/Д"}`;
+  const welcomeDetails = info?.platform === "linux"
+    ? `${info.distroName || "Linux"} · GPU ${info?.gpuVendor?.toUpperCase() || "Н/Д"}`
+    : `Windows ${config?.windowsVersion || "н/д"} · GPU ${info?.gpuVendor?.toUpperCase() || "Н/Д"}`;
 
   return (
     <div className="app-shell">
@@ -231,6 +233,9 @@ export default function App() {
         onSelect={setTab}
         enabledCount={enabledCount}
         totalCount={catalog.length}
+        platformLabel={info ? (info.platform === "linux" ? (info.distroName || "Linux") : "Windows 10 / 11") : "Windows 10 / 11 / Linux"}
+        adminLabel={info?.platform === "linux" ? (info.admin ? "Root доступ" : "Нужен root") : "Права администратора"}
+        platform={info?.platform}
       />
 
       <main className="main-area">

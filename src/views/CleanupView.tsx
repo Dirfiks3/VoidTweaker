@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "../components/Icon";
 import { KindBadge, Panel, PrimaryButton, SectionHeader } from "../components/ui";
 import type { CleanupRunResult, CleanupTarget } from "../types";
 import { formatBytes } from "../utils/format";
+
+const SAFE_DEFAULTS = new Set(["windows_temp", "user_temp", "dx_shader_cache"]);
 
 export function CleanupView({
   targets,
@@ -15,9 +17,17 @@ export function CleanupView({
   running: boolean;
   onClean: (ids: string[]) => void;
 }) {
-  const [selected, setSelected] = useState<Set<string>>(
-    () => new Set(targets.map((target) => target.id)),
-  );
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [initialized, setInitialized] = useState(false);
+
+  useEffect(() => {
+    if (!initialized && targets.length > 0) {
+      setSelected(
+        new Set(targets.filter((target) => SAFE_DEFAULTS.has(target.id)).map((target) => target.id)),
+      );
+      setInitialized(true);
+    }
+  }, [initialized, targets]);
 
   const toggle = (id: string) => {
     setSelected((current) => {
@@ -37,7 +47,7 @@ export function CleanupView({
       <SectionHeader
         eyebrow="Обслуживание"
         title="Очистка"
-        subtitle="Temp и кэш шейдеров DirectX."
+        subtitle="Temp, кэш DirectX и остатки нежелательных программ."
       />
 
       <Panel className="cleanup-summary">
