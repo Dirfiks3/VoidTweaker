@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# bundled AppImage (>100MB, use GitHub Releases)
+release/*.AppImage
