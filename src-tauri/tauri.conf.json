@@ -29,7 +29,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": "all",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -37,6 +37,9 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "shortDescription": "System tweaker for Windows and Linux",
+    "longDescription": "VoidTweaker — cross-platform system tweaker. Detects OS (Windows/Linux) and shows relevant tweaks.",
+    "category": "Utility",
     "windows": {
       "webviewInstallMode": {
         "type": "embedBootstrapper",
@@ -44,6 +47,17 @@
       },
       "nsis": {
         "installMode": "perMachine"
+      }
+    },
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": false
+      },
+      "deb": {
+        "section": "utils"
+      },
+      "rpm": {
+        "release": "1"
       }
     }
   }

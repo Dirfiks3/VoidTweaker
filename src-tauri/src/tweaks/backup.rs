@@ -34,6 +34,13 @@ pub enum OriginalValue {
         name: String,
         enabled: bool,
     },
+    /// Бэкап файла: None = файла не было.
+    File {
+        path: String,
+        content: Option<Vec<u8>>,
+        #[serde(default)]
+        mode: Option<u32>,
+    },
     /// Значения не было. При откате нужно удалить ключ или значение.
     Missing,
 }
@@ -171,15 +178,7 @@ impl Default for BackupStore {
 }
 
 pub fn backup_path() -> AppResult<PathBuf> {
-    let local = std::env::var_os("LOCALAPPDATA")
-        .map(PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("USERPROFILE")
-                .map(|p| PathBuf::from(p).join("AppData").join("Local"))
-        })
-        .ok_or_else(|| AppError::new("%LOCALAPPDATA% не найден."))?;
-
-    Ok(local.join("VoidTweaker").join("backup.json"))
+    Ok(crate::tweaks::config::app_data_dir()?.join("backup.json"))
 }
 
 fn now_secs() -> i64 {

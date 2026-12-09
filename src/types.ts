@@ -76,6 +76,9 @@ export interface SystemInfo {
   ramPercent: number;
   os: string;
   admin: boolean;
+  platform: "windows" | "linux" | string;
+  distro: string;
+  distroName: string;
 }
 
 export interface AppConfig {

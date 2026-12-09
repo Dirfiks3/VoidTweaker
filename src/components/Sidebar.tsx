@@ -12,16 +12,24 @@ const items: { id: TabId; label: string; icon: IconName }[] = [
   { id: "cleanup", label: "Очистка", icon: "trash" },
 ];
 
+const linuxHidden: TabId[] = ["nvidia", "amd"];
+
 export function Sidebar({
   active,
   onSelect,
   enabledCount,
   totalCount,
+  platformLabel,
+  adminLabel,
+  platform,
 }: {
   active: TabId;
   onSelect: (tab: TabId) => void;
   enabledCount: number;
   totalCount: number;
+  platformLabel?: string;
+  adminLabel?: string;
+  platform?: string;
 }) {
   return (
     <aside className="sidebar">
@@ -31,12 +39,12 @@ export function Sidebar({
         </div>
         <div>
           <div className="brand-name">VoidTweaker</div>
-          <div className="brand-sub">Windows 10 / 11</div>
+          <div className="brand-sub">{platformLabel || "Windows 10 / 11"}</div>
         </div>
       </div>
 
       <nav className="nav" aria-label="Разделы">
-        {items.map((item) => (
+        {items.filter((item) => !(platform === "linux" && linuxHidden.includes(item.id))).map((item) => (
           <button
             key={item.id}
             type="button"
@@ -75,7 +83,7 @@ export function Sidebar({
         </div>
         <div className="admin-line">
           <Icon name="lock" />
-          Права администратора
+          {adminLabel || "Права администратора"}
         </div>
       </div>
     </aside>
